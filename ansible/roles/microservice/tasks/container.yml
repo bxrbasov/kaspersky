@@ -1,0 +1,37 @@
+---
+- name: Install Podman
+  dnf:
+    name: podman
+    state: present
+
+- name: Copy Dockerfile and source code
+  copy:
+    src: "../../../"
+    dest: "/opt/microservice"
+    owner: "{{ microservice_user }}"
+    group: "{{ microservice_user }}"
+
+- name: Build container image
+  command:
+    cmd: "podman build -t microservice:latest /opt/microservice"
+    chdir: "/opt/microservice"
+
+- name: Generate systemd unit for container
+  command:
+    cmd: "podman generate systemd --name microservice --new --files"
+    chdir: "/etc/systemd/system"
+  args:
+    creates: "/etc/systemd/system/container-microservice.service"
+
+- name: Enable and start container service
+  service:
+    name: "container-microservice"
+    enabled: yes
+    state: started
+
+- name: Open microservice port in firewall
+  firewalld:
+    port: "{{ microservice_port }}/tcp"
+    permanent: yes
+    state: enabled
+  notify: reload firewalld

@@ -1,0 +1,11 @@
+---
+# handlers file for microservice
+- name: restart microservice
+  service:
+    name: microservice
+    state: restarted
+
+- name: reload firewalld
+  service:
+    name: firewalld
+    state: reloaded

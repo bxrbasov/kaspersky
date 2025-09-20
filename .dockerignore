@@ -1,0 +1,10 @@
+.git
+.gitignore
+*.md
+.vagrant
+.vscode
+Dockerfile
+.dockerignore
+!src/*.go
+!src/go.mod
+!src/go.sum

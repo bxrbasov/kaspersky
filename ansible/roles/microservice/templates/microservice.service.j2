@@ -1,0 +1,14 @@
+[Unit]
+Description=Microservice for host metrics
+After=network.target
+
+[Service]
+Type=simple
+User={{ microservice_user }}
+Group={{ microservice_user }}
+ExecStart=/usr/local/bin/microservice
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

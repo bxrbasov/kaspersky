@@ -1,0 +1,9 @@
+---
+# tasks file for microservice
+- name: Include container tasks if microservice_run_in_container is true
+  include_tasks: container.yml
+  when: microservice_run_in_container
+
+- name: Include native tasks if microservice_run_in_container is false
+  include_tasks: native.yml
+  when: not microservice_run_in_container

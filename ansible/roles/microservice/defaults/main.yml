@@ -1,0 +1,5 @@
+---
+# Default variables for microservice role
+microservice_run_in_container: false
+microservice_port: 8080
+microservice_user: "microservice"
